@@ -1,0 +1,313 @@
+{
+ "CHEM 101": {
+  "leccap": {
+   "status": "ok",
+   "total": 3,
+   "recordings": [
+    {
+     "key": "aaa111",
+     "title": "Lecture recorded on 3/4/2026",
+     "duration": "3000",
+     "caption_status": "ready",
+     "captions": [
+      [
+       5,
+       "example caption"
+      ],
+      [
+       65,
+       "example caption"
+      ],
+      [
+       125,
+       "example caption"
+      ],
+      [
+       185,
+       "example caption"
+      ],
+      [
+       245,
+       "example caption"
+      ],
+      [
+       305,
+       "example caption"
+      ],
+      [
+       365,
+       "example caption"
+      ],
+      [
+       425,
+       "example caption"
+      ],
+      [
+       485,
+       "example caption"
+      ],
+      [
+       545,
+       "example caption"
+      ],
+      [
+       605,
+       "example caption"
+      ],
+      [
+       665,
+       "example caption"
+      ],
+      [
+       725,
+       "example caption"
+      ],
+      [
+       785,
+       "example caption"
+      ],
+      [
+       845,
+       "example caption"
+      ],
+      [
+       905,
+       "example caption"
+      ],
+      [
+       965,
+       "example caption"
+      ],
+      [
+       1025,
+       "example caption"
+      ],
+      [
+       1085,
+       "example caption"
+      ],
+      [
+       1145,
+       "example caption"
+      ],
+      [
+       1205,
+       "example caption"
+      ],
+      [
+       1265,
+       "example caption"
+      ],
+      [
+       1325,
+       "example caption"
+      ],
+      [
+       1385,
+       "example caption"
+      ],
+      [
+       1445,
+       "example caption"
+      ],
+      [
+       1505,
+       "example caption"
+      ],
+      [
+       1565,
+       "example caption"
+      ],
+      [
+       1625,
+       "example caption"
+      ],
+      [
+       1685,
+       "example caption"
+      ],
+      [
+       1745,
+       "example caption"
+      ],
+      [
+       1805,
+       "example caption"
+      ],
+      [
+       1865,
+       "example caption"
+      ],
+      [
+       1925,
+       "example caption"
+      ],
+      [
+       1985,
+       "example caption"
+      ],
+      [
+       2045,
+       "example caption"
+      ],
+      [
+       2105,
+       "example caption"
+      ],
+      [
+       2165,
+       "example caption"
+      ],
+      [
+       2225,
+       "example caption"
+      ],
+      [
+       2285,
+       "example caption"
+      ],
+      [
+       2345,
+       "example caption"
+      ],
+      [
+       2405,
+       "example caption"
+      ],
+      [
+       2465,
+       "example caption"
+      ],
+      [
+       2525,
+       "example caption"
+      ],
+      [
+       2585,
+       "example caption"
+      ],
+      [
+       2645,
+       "example caption"
+      ],
+      [
+       2705,
+       "example caption"
+      ],
+      [
+       2765,
+       "example caption"
+      ],
+      [
+       2825,
+       "example caption"
+      ],
+      [
+       2885,
+       "example caption"
+      ],
+      [
+       2945,
+       "example caption"
+      ]
+     ]
+    },
+    {
+     "key": "bbb222",
+     "title": "Lecture recorded on 3/6/2026",
+     "duration": "3000",
+     "caption_status": "ready",
+     "captions": [
+      [
+       5,
+       "example caption"
+      ],
+      [
+       65,
+       "example caption"
+      ],
+      [
+       125,
+       "example caption"
+      ],
+      [
+       185,
+       "example caption"
+      ],
+      [
+       245,
+       "example caption"
+      ],
+      [
+       305,
+       "example caption"
+      ],
+      [
+       365,
+       "example caption"
+      ],
+      [
+       425,
+       "example caption"
+      ],
+      [
+       485,
+       "example caption"
+      ],
+      [
+       545,
+       "example caption"
+      ],
+      [
+       605,
+       "example caption"
+      ],
+      [
+       665,
+       "example caption"
+      ],
+      [
+       725,
+       "example caption"
+      ],
+      [
+       785,
+       "example caption"
+      ],
+      [
+       845,
+       "example caption"
+      ],
+      [
+       905,
+       "example caption"
+      ],
+      [
+       965,
+       "example caption"
+      ],
+      [
+       1025,
+       "example caption"
+      ],
+      [
+       1085,
+       "example caption"
+      ],
+      [
+       1145,
+       "example caption"
+      ]
+     ]
+    },
+    {
+     "key": "ccc333",
+     "title": "Lecture recorded on 3/9/2026",
+     "duration": "3000",
+     "caption_status": "processing",
+     "captions": []
+    }
+   ]
+  }
+ }
+}

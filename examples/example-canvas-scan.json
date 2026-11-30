@@ -1,0 +1,75 @@
+{
+ "CHEM 101": {
+  "canvas": {
+   "status": "ok",
+   "total": 6,
+   "files": [
+    {
+     "id": 1,
+     "name": "Lecture 07.pdf",
+     "folder": "Lecture Slides",
+     "modified": "2026-03-02T15:00:00Z",
+     "size": 100
+    },
+    {
+     "id": 2,
+     "name": "Lecture 08.pdf",
+     "folder": "Lecture Slides",
+     "modified": "2026-03-04T15:00:00Z",
+     "size": 120
+    },
+    {
+     "id": 3,
+     "name": "Lecture 10.pdf",
+     "folder": "Lecture Slides",
+     "modified": "2026-03-09T15:00:00Z",
+     "size": 90
+    },
+    {
+     "id": 4,
+     "name": "Lecture 10.pptx",
+     "folder": "Lecture Slides",
+     "modified": "2026-03-09T15:00:00Z",
+     "size": 300
+    },
+    {
+     "id": 5,
+     "name": "Practice Exam 1.pdf",
+     "folder": "Practice",
+     "modified": "2026-03-01T15:00:00Z",
+     "size": 80
+    },
+    {
+     "id": 6,
+     "name": "Syllabus.pdf",
+     "folder": "Course Info",
+     "modified": "2026-01-10T15:00:00Z",
+     "size": 50
+    }
+   ],
+   "assignments": [
+    {
+     "id": 31,
+     "name": "Problem Set 6",
+     "due": "2026-03-13T03:59:00Z"
+    },
+    {
+     "id": 32,
+     "name": "Lab Report 3",
+     "due": "2026-03-17T03:59:00Z"
+    },
+    {
+     "id": 33,
+     "name": "Final Project",
+     "due": null
+    }
+   ]
+  }
+ },
+ "HIST 200": {
+  "canvas": {
+   "status": "signed out",
+   "files": []
+  }
+ }
+}

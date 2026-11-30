@@ -1,0 +1,11 @@
+data/courses.json
+data/state.json
+data/runs.json
+data/last_rows.json
+data/reports/
+canvas-scan-*.json
+leccap-scan-*.json
+transcripts/
+__pycache__/
+*.tmp
+.env

@@ -1,0 +1,42 @@
+{
+ "destination": {
+  "type": "folder",
+  "path": "C:/path/to/ObsidianVault/Lectures"
+ },
+ "deadlines": null,
+ "manual_minutes": {
+  "pdf": null,
+  "transcript": null
+ },
+ "courses": [
+  {
+   "name": "CHEM 101",
+   "canvas_id": 111111,
+   "leccap_site": "YOUR_LECCAP_SITE_KEY",
+   "include": [
+    "^Lecture Slides/"
+   ],
+   "exclude": [
+    "Practice"
+   ],
+   "types": [
+    ".pdf",
+    ".pptx"
+   ]
+  },
+  {
+   "name": "HIST 200",
+   "canvas_id": 222222,
+   "leccap_site": null,
+   "include": [
+    "Week \\d"
+   ],
+   "exclude": [],
+   "types": [
+    ".pdf",
+    ".pptx",
+    ".docx"
+   ]
+  }
+ ]
+}
