@@ -1,6 +1,6 @@
 ---
-name: canvas-lecture-pipeline
-description: Pull every Canvas deadline, newly posted lecture file, and lecture-recording transcript into your notes (Notion, an Obsidian vault, or a plain folder) through Claude in Chrome, with no Canvas API token. Saves automatically, then reports exactly what it got, what moved, and what it missed. Use on /canvas-lecture-pipeline, "sync my classes", "pull my new lectures".
+name: canvas-sweep
+description: Pull every Canvas deadline, newly posted lecture file, and lecture-recording transcript into your notes (Notion, an Obsidian vault, or a plain folder) through Claude in Chrome, with no Canvas API token. Saves automatically, then reports exactly what it got, what moved, and what it missed. Use on /canvas-sweep, "sync my classes", "pull my new lectures".
 ---
 
 # Canvas lecture pipeline

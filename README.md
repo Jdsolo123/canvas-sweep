@@ -1,4 +1,4 @@
-# canvas-lecture-pipeline
+# canvas-sweep
 
 A Claude Code skill that pulls every Canvas deadline, new lecture file, and lecture-recording transcript into your notes, so you never miss a due date or a lecture.
 
@@ -59,14 +59,14 @@ Recording transcripts currently support the University of Michigan College of En
 
 ## Setup
 
-1. Copy this folder to `~/.claude/skills/canvas-lecture-pipeline`.
+1. Copy this folder to `~/.claude/skills/canvas-sweep`.
 2. Copy `data/courses.example.json` to `data/courses.json` and fill it in:
    - `canvas_id`: the number in your course URL, `.../courses/<canvas_id>`.
    - `include` / `exclude`: folder or filename patterns for lecture material (regular expressions).
    - `leccap_site`: the key in your recording site URL, `.../leccap/site/<key>`, or `null`.
    - `destination`: `{"type": "folder", "path": "..."}` for Obsidian or plain notes, or `{"type": "notion", "data_source": "..."}`.
 3. Sign in to Canvas in Chrome.
-4. In Claude Code, run `/canvas-lecture-pipeline`.
+4. In Claude Code, run `/canvas-sweep`.
 
 To run it weekly, add it as a scheduled task in the Claude desktop app.
 
