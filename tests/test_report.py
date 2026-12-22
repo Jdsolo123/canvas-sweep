@@ -143,5 +143,40 @@ class Quiz(unittest.TestCase):
         self.assertTrue(r.check_quiz([], self.SOURCE))
 
 
+class CoursePicker(unittest.TestCase):
+    LISTED = [
+        {"canvas_id": 1, "name": "CHE 330 W27", "code": "CHE 330", "term": "Winter 2027", "assignments": 12, "guess": True, "why": []},
+        {"canvas_id": 2, "name": "Shapiro Library Resources", "code": "LIB", "term": "Default Term", "assignments": 0,
+         "guess": False, "why": ["name looks like a non-class page", "no assignments", "no real term"]},
+        {"canvas_id": 3, "name": "CHEM 210 F26", "code": "CHEM 210", "term": "Fall 2026", "assignments": 40,
+         "guess": False, "why": ["term ended"]},
+    ]
+
+    def test_menu_ticks_guesses_and_says_why(self):
+        lines = r.course_menu(self.LISTED)
+        self.assertTrue(lines[0].startswith(" 1. [x] CHE 330"))
+        self.assertIn("[ ]", lines[1]); self.assertIn("non-class", lines[1])
+        self.assertIn("term ended", lines[2])
+
+    def test_pick_keeps_only_picked_and_old_settings(self):
+        config = {"destination": {"type": "folder", "path": "x"},
+                  "courses": [{"name": "CHE 330", "canvas_id": 1, "leccap_site": "abc", "include": ["^Slides/"]},
+                              {"name": "OLD", "canvas_id": 9}]}
+        out = r.pick_courses(config, self.LISTED, [1])
+        self.assertEqual([c["canvas_id"] for c in out["courses"]], [1])
+        self.assertEqual(out["courses"][0]["leccap_site"], "abc")
+        self.assertEqual(out["destination"]["path"], "x")
+
+    def test_pick_new_course_gets_defaults(self):
+        out = r.pick_courses({"courses": []}, self.LISTED, [3])
+        c = out["courses"][0]
+        self.assertEqual(c["name"], "CHEM 210")
+        self.assertTrue(r.matches(c["include"], "Lectures/Lec 12.pdf"))
+
+    def test_bad_number(self):
+        with self.assertRaises(SystemExit):
+            r.pick_courses({"courses": []}, self.LISTED, [7])
+
+
 if __name__ == "__main__":
     unittest.main()
