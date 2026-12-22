@@ -60,13 +60,14 @@ Recording transcripts currently support the University of Michigan College of En
 ## Setup
 
 1. Copy this folder to `~/.claude/skills/canvas-sweep`.
-2. Copy `data/courses.example.json` to `data/courses.json` and fill it in:
-   - `canvas_id`: the number in your course URL, `.../courses/<canvas_id>`.
+2. Pick this term's classes. In Claude Code, run `/canvas-sweep`: it runs `scripts/list_courses.js` in your Canvas tab, lists every course you are enrolled in, ticks the ones that look like this term's classes, and asks you to confirm. Old courses and non-class pages (library guides, advising, training, clubs) are flagged so they are never swept. Your picks are written to `data/courses.json`. Do this again at the start of each term.
+3. Then, in `data/courses.json`, set where notes go and adjust anything you want:
+   - `canvas_id`: filled in for you by step 2 (the number in your course URL, `.../courses/<canvas_id>`).
    - `include` / `exclude`: folder or filename patterns for lecture material (regular expressions).
    - `leccap_site`: the key in your recording site URL, `.../leccap/site/<key>`, or `null`.
-   - `destination`: `{"type": "folder", "path": "..."}` for Obsidian or plain notes, or `{"type": "notion", "data_source": "..."}`.
-3. Sign in to Canvas in Chrome.
-4. In Claude Code, run `/canvas-sweep`.
+   - `destination`: `{"type": "folder", "path": "..."}` for Obsidian or plain notes, or `{"type": "notion", "data_source": "..."}`. With the Student Brain Notion template, use its Class Files database here and its Assignments & Exams database as `deadlines`.
+4. Sign in to Canvas in Chrome.
+5. In Claude Code, run `/canvas-sweep`.
 
 To run it weekly, add it as a scheduled task in the Claude desktop app.
 
@@ -78,7 +79,7 @@ To run it weekly, add it as a scheduled task in the Claude desktop app.
 python -m unittest discover -s tests
 ```
 
-15 tests run on fake data, with no Canvas account needed.
+19 tests run on fake data, with no Canvas account needed.
 
 ## Limits
 

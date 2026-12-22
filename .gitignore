@@ -9,3 +9,4 @@ transcripts/
 __pycache__/
 *.tmp
 .env
+canvas-courses-*.json

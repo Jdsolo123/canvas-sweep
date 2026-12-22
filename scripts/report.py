@@ -262,6 +262,37 @@ def check_quiz(questions, source):
     return bad
 
 
+DEFAULT_INCLUDE = ["lec", "slide", "notes?", "week", "module", "board"]
+
+
+def course_menu(listed):
+    """Numbered list of enrolled courses, this term's best guesses ticked."""
+    lines = []
+    for i, c in enumerate(listed, 1):
+        mark = "[x]" if c.get("guess") else "[ ]"
+        why = f"  ({', '.join(c['why'])})" if c.get("why") else ""
+        term = c.get("term") or "no term"
+        lines.append(f"{i:>2}. {mark} {c['name']} | {term} | {c.get('assignments', '?')} assignments{why}")
+    return lines
+
+
+def pick_courses(config, listed, picks):
+    """Write only the picked courses into config, keeping settings for courses already there."""
+    old = {c.get("canvas_id"): c for c in config.get("courses", [])}
+    chosen = []
+    for n in picks:
+        if not 1 <= n <= len(listed):
+            raise SystemExit(f"setup error: no course number {n}")
+        c = listed[n - 1]
+        kept = old.get(c["canvas_id"])
+        chosen.append(kept or {"name": c.get("code") or c["name"], "canvas_id": c["canvas_id"],
+                               "leccap_site": None, "include": list(DEFAULT_INCLUDE), "exclude": [],
+                               "types": [".pdf", ".pptx"]})
+    config["courses"] = chosen
+    config["term_picked"] = dt.date.today().isoformat()
+    return config
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", default=str(Path(__file__).resolve().parent.parent / "data"))
@@ -273,6 +304,8 @@ def main(argv=None):
     x = sub.add_parser("transcripts", help="write one [mm:ss] text file per recording to a folder")
     x.add_argument("scan"); x.add_argument("out")
     q = sub.add_parser("quiz"); q.add_argument("questions"); q.add_argument("source")
+    c = sub.add_parser("courses", help="list enrolled courses from list_courses.js, then --pick this term's")
+    c.add_argument("listing"); c.add_argument("--pick", help="comma-separated numbers from the list, e.g. 1,3,4")
     a = p.parse_args(argv)
     data = Path(a.data)
     today = dt.date.today().isoformat()
@@ -292,6 +325,23 @@ def main(argv=None):
                     (out / f"{rec['key']}.txt").write_text(f"# {course} | {rec['title']}" + chr(10) + text + chr(10), encoding="utf-8")
                     n += 1
         print(f"{n} transcripts written to {out}")
+        return OK
+
+    if a.cmd == "courses":
+        listed = load(a.listing)
+        if not a.pick:
+            print("\n".join(course_menu(listed)))
+            print("Ask the user which of these they are taking this term, then rerun with --pick.")
+            return OK
+        example = Path(__file__).resolve().parent.parent / "data" / "courses.example.json"
+        if (data / "courses.json").exists():
+            config = load(data / "courses.json")
+        else:
+            config = load(example)
+            config["courses"] = []
+        picks = [int(x) for x in a.pick.replace(" ", "").split(",") if x]
+        save(data / "courses.json", pick_courses(config, listed, picks))
+        print(f"saved {len(picks)} courses to {data / 'courses.json'}; set leccap_site and include patterns if needed")
         return OK
 
     config = load(data / "courses.json")
